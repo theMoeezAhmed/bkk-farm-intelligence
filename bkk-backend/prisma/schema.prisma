@@ -1,0 +1,71 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String        @id @default(uuid())
+  email     String        @unique
+  password  String
+  name      String?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  sessions  ChatSession[]
+
+  @@map("users")
+}
+
+model ChatSession {
+  id        String        @id @default(uuid())
+  title     String        @default("New Chat")
+  locale    String        @default("en")
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  messages  ChatMessage[]
+  userId    String?
+  user      User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@map("chat_sessions")
+}
+
+model ChatMessage {
+  id        String      @id @default(uuid())
+  role      MessageRole
+  content   String
+  sources   String[]    @default([])
+  sessionId String
+  session   ChatSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  createdAt DateTime    @default(now())
+
+  @@map("chat_messages")
+}
+
+model AdvisoryEmbedding {
+  id            String   @id @default(uuid())
+  bkkAdvisoryId String   @unique
+  cropTitle     String?
+  text          String
+  embedding     Unsupported("vector(768)")?
+  createdAt     DateTime @default(now())
+
+  @@map("advisory_embeddings")
+}
+
+enum MessageRole {
+  user
+  assistant
+}
+
+model DictionaryTerm {
+  id        String   @id @default(uuid())
+  term      String   @unique
+  english   String
+  createdAt DateTime @default(now())
+
+  @@map("dictionary_terms")
+}

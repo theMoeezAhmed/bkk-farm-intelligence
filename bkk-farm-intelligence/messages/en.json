@@ -1,0 +1,19 @@
+{
+  "chat": {
+    "placeholder": "Ask about crops, livestock, diseases...",
+    "send": "Send",
+    "thinking": "BKK is thinking...",
+    "welcome": "Welcome to BKK Farm Intelligence",
+    "welcomeSub": "Ask anything about farming, crops, livestock, or diseases.",
+    "errorMessage": "Something went wrong. Please try again."
+  },
+  "header": {
+    "title": "BKK Farm Intelligence",
+    "subtitle": "Agricultural Advisory"
+  },
+  "lang": {
+    "en": "English",
+    "ur": "اردو",
+    "roman-ur": "Roman Urdu"
+  }
+}

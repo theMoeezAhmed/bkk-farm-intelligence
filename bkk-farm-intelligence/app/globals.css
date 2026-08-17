@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap');
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 9%;
+    --primary: 142 71% 45%;
+    --primary-foreground: 0 0% 100%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+    --border: 0 0% 90%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-white text-foreground; }
+}
+
+/* RTL support for Urdu */
+[dir='rtl'] {
+  font-family: 'Noto Nastaliq Urdu', serif;
+}
+
+[dir='rtl'] input,
+[dir='rtl'] textarea {
+  text-align: right;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+/* ── Voice Mode Orb Animations ── */
+
+/* Gentle breathing for idle state */
+@keyframes orb-breathing {
+  0%, 100% { transform: scale(0.95); }
+  50% { transform: scale(1.05); }
+}
+.orb-breathing {
+  animation: orb-breathing 3s ease-in-out infinite;
+}
+
+/* Faster pulse for speaking state */
+@keyframes orb-speaking {
+  0%, 100% { transform: scale(0.97); opacity: 0.9; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+.orb-speaking {
+  animation: orb-speaking 1.5s ease-in-out infinite;
+}
+
+/* Rotating ring for processing state */
+@keyframes orb-rotate {
+  from { transform: rotate(0deg) scale(1); }
+  to { transform: rotate(360deg) scale(1); }
+}
+.orb-rotate {
+  animation: orb-rotate 2s linear infinite;
+}
+
+/* Gradient conic ring for processing */
+.orb-processing-ring {
+  background: conic-gradient(
+    from 0deg,
+    rgba(34, 197, 94, 0.3) 0deg,
+    rgba(34, 197, 94, 0.05) 120deg,
+    rgba(34, 197, 94, 0.3) 240deg,
+    rgba(34, 197, 94, 0.05) 360deg
+  );
+  animation: orb-rotate 2s linear infinite;
+}
+
+/* Audio bar animation for listening state */
+@keyframes orb-bar-bounce {
+  0%, 100% { height: 8px; }
+  50% { height: 28px; }
+}
+.orb-bar {
+  animation: orb-bar-bounce 0.8s ease-in-out infinite;
+  height: 8px;
+}

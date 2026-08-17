@@ -1,0 +1,19 @@
+{
+  "chat": {
+    "placeholder": "Fasal, maweshi, bimarion ke baare mein poochein...",
+    "send": "Bhejen",
+    "thinking": "BKK soch raha hai...",
+    "welcome": "BKK Farm Intelligence mein Khush Aamdeed",
+    "welcomeSub": "Kheti, faslon, maweshiyon ya bimariyon ke baare mein kuch bhi poochein.",
+    "errorMessage": "Kuch ghalat ho gaya. Dobara koshish karein."
+  },
+  "header": {
+    "title": "BKK Farm Intelligence",
+    "subtitle": "Zari Mashwara"
+  },
+  "lang": {
+    "en": "English",
+    "ur": "اردو",
+    "roman-ur": "Roman Urdu"
+  }
+}
